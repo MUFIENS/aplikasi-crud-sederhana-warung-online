@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - Warung Online</title>
+    
+    <!-- Theme Script - Must be first to prevent FOUC -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const html = document.documentElement;
+            html.setAttribute('data-bs-theme', savedTheme);
+            // Set body background immediately to prevent flash
+            if (savedTheme === 'dark') {
+                html.style.backgroundColor = '#212529';
+                document.body && (document.body.style.backgroundColor = '#212529');
+            }
+        })();
+    </script>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-shop me-2"></i>Warung Online
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Produk</a>
+                    </li>
+                </ul>
+                
+                <!-- Search Bar -->
+                <form class="d-flex me-3" role="search" id="searchForm">
+                    <input class="form-control me-2" type="search" id="searchInput" placeholder="Cari produk..." aria-label="Search">
+                    <button class="btn btn-outline-light" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </form>
+                
+                <!-- Cart & Theme Toggle -->
+                <div class="d-flex align-items-center">
+                    <a href="cart.html" class="btn btn-outline-light me-2 position-relative">
+                        <i class="bi bi-cart3"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            0
+                        </span>
+                    </a>
+                    
+                    <button class="btn btn-outline-light" id="themeToggle" title="Ubah Tema">
+                        <i class="bi bi-sun-fill" id="themeIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <section class="py-3 bg-light">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
+                    <li class="breadcrumb-item"><a href="products.html">Produk</a></li>
+                    <li class="breadcrumb-item active" id="productNameBreadcrumb">Detail Produk</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Product Detail -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Product Image -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 shadow-sm mb-3">
+                        <img id="productImage" src="https://via.placeholder.com/600x600/22C55E/FFFFFF?text=Produk" 
+                             class="card-img-top" alt="Product Image" style="cursor: pointer;" onclick="openImageModal(this.src)">
+                    </div>
+                    <!-- Product Assets Gallery -->
+                    <div id="productAssetsGallery" class="row g-2">
+                        <!-- Assets will be loaded by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Product Details -->
+                <div class="col-lg-6">
+                    <div class="mb-3">
+                        <span class="badge bg-success" id="productCategory">Makanan</span>
+                    </div>
+                    
+                    <h1 class="mb-3" id="productTitle">Nama Produk</h1>
+                    
+                    <div class="mb-4">
+                        <h3 class="text-success" id="productPrice">Rp 0</h3>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5>Deskripsi Produk</h5>
+                        <p id="productDescription" class="text-muted">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+                            Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                        </p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5>Informasi Produk</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Produk segar dan berkualitas</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Pengiriman cepat dan aman</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Garansi uang kembali</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Packaging higienis</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Quantity and Add to Cart -->
+                    <div class="border-top pt-4">
+                        <div class="row align-items-center mb-4">
+                            <div class="col-auto">
+                                <label for="quantity" class="form-label fw-bold">Jumlah:</label>
+                            </div>
+                            <div class="col-auto">
+                                <div class="input-group" style="width: 150px;">
+                                    <button class="btn btn-outline-secondary" type="button" id="decreaseQty">
+                                        <i class="bi bi-dash"></i>
+                                    </button>
+                                    <input type="number" class="form-control text-center" id="quantity" value="1" min="1" max="99">
+                                    <button class="btn btn-outline-secondary" type="button" id="increaseQty">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex">
+                            <button class="btn btn-success btn-lg flex-fill" id="addToCart">
+                                <i class="bi bi-cart-plus me-2"></i>Tambah ke Keranjang
+                            </button>
+                            <button class="btn btn-outline-danger btn-lg" id="addToWishlist">
+                                <i class="bi bi-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Tabs -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="details-tab" data-bs-toggle="tab" data-bs-target="#details" type="button" role="tab">
+                                Detail Produk
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab">
+                                Ulasan
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="shipping-tab" data-bs-toggle="tab" data-bs-target="#shipping" type="button" role="tab">
+                                Pengiriman
+                            </button>
+                        </li>
+                    </ul>
+                    
+                    <div class="tab-content pt-3" id="productTabsContent">
+                        <div class="tab-pane fade show active" id="details" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Informasi Nutrisi</h6>
+                                    <table class="table table-sm">
+                                        <tr>
+                                            <td>Energi</td>
+                                            <td>200 kcal</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Protein</td>
+                                            <td>10g</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Lemak</td>
+                                            <td>5g</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Karbohidrat</td>
+                                            <td>30g</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Penyimpanan</h6>
+                                    <p>Simpan di tempat kering dan sejuk. Hindarkan dari sinar matahari langsung. Konsumsi sebelum tanggal kadaluarsa tertera pada kemasan.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="reviews" role="tabpanel">
+                            <div class="text-center py-4">
+                                <i class="bi bi-star-fill text-warning" style="font-size: 2rem;"></i>
+                                <h5 class="mt-3">Belum Ada Ulasan</h5>
+                                <p class="text-muted">Jadilah yang pertama memberikan ulasan untuk produk ini!</p>
+                                <button class="btn btn-success">Tulis Ulasan</button>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="shipping" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Informasi Pengiriman</h6>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2"><i class="bi bi-truck text-success me-2"></i>Pengiriman 1-3 hari kerja</li>
+                                        <li class="mb-2"><i class="bi bi-geo-alt text-success me-2"></i>Melayani area Jabodetabek</li>
+                                        <li class="mb-2"><i class="bi bi-shield-check text-success me-2"></i>Packing aman dan rapi</li>
+                                        <li class="mb-2"><i class="bi bi-arrow-repeat text-success me-2"></i>Gratis ongkir minimal pembelian Rp 50.000</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Metode Pembayaran</h6>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <span class="badge bg-secondary p-2">Transfer Bank</span>
+                                        <span class="badge bg-secondary p-2">E-Wallet</span>
+                                        <span class="badge bg-secondary p-2">COD</span>
+                                        <span class="badge bg-secondary p-2">Kartu Kredit</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Related Products -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h4 class="mb-4">Produk Terkait</h4>
+                    <div class="row g-4" id="relatedProducts">
+                        <!-- Related products will be loaded by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="bi bi-shop me-2"></i>Warung Online</h5>
+                    <p>Belanja mudah, harga terjangkau, kualitas terjamin.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5>Hubungi Kami</h5>
+                    <p><i class="bi bi-telephone me-2"></i>+62 812-3456-7890</p>
+                    <p><i class="bi bi-envelope me-2"></i>info@warungonline.com</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 Warung Online. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Image Modal -->
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-header border-0">
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0 text-center">
+                    <img id="modalImage" src="" alt="Product Image" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div id="cartToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                <strong class="me-auto">Berhasil!</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                Produk berhasil ditambahkan ke keranjang!
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/theme.js"></script>
+    <script src="js/product-detail.js"></script>
+</body>
+</html>

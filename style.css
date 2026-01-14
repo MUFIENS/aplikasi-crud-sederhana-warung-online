@@ -1,0 +1,768 @@
+/* Custom CSS for Warung Online */
+
+/* Global Styles */
+:root {
+    --primary-color: #22C55E;
+    --secondary-color: #16A34A;
+    --success-color: #22C55E;
+    --dark-color: #212529;
+    --light-color: #f8f9fa;
+}
+
+/* Prevent flash of wrong color - set default background */
+html {
+    background-color: #ffffff;
+}
+
+body {
+    background-color: #ffffff;
+    color: #212529;
+}
+
+/* Dark mode body and text colors */
+[data-bs-theme="dark"] {
+    background-color: #212529 !important;
+}
+
+[data-bs-theme="dark"] body {
+    background-color: #212529 !important;
+    color: #e9ecef;
+}
+
+[data-bs-theme="dark"] h1:not(.text-white):not(.bg-gradient h1),
+[data-bs-theme="dark"] h2:not(.text-white):not(.bg-gradient h2),
+[data-bs-theme="dark"] h3:not(.text-white):not(.bg-gradient h3),
+[data-bs-theme="dark"] h4:not(.text-white):not(.bg-gradient h4),
+[data-bs-theme="dark"] h5:not(.text-white):not(.bg-gradient h5),
+[data-bs-theme="dark"] h6:not(.text-white):not(.bg-gradient h6) {
+    color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] p:not(.text-white):not(.bg-gradient p) {
+    color: #e9ecef;
+}
+
+[data-bs-theme="dark"] .text-dark {
+    color: #f8f9fa !important;
+}
+
+[data-bs-theme="dark"] .text-body {
+    color: #e9ecef !important;
+}
+
+/* Smooth transitions */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section .btn {
+    z-index: 10;
+    position: relative;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.hero-section .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.bg-gradient {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+}
+
+/* Ensure text-white works properly - override any conflicting styles */
+.text-white {
+    color: #ffffff !important;
+}
+
+/* Ensure text-white in bg-gradient is always visible */
+.bg-gradient.text-white,
+.bg-gradient .text-white,
+.bg-gradient.text-white *,
+.bg-gradient .text-white * {
+    color: #ffffff !important;
+}
+
+/* Override dark mode for bg-gradient sections - text must stay white */
+[data-bs-theme="dark"] .bg-gradient.text-white,
+[data-bs-theme="dark"] .bg-gradient .text-white,
+[data-bs-theme="dark"] .bg-gradient.text-white *,
+[data-bs-theme="dark"] .bg-gradient .text-white * {
+    color: #ffffff !important;
+}
+
+/* Ensure all child elements in bg-gradient with text-white are white */
+.bg-gradient.text-white h1,
+.bg-gradient.text-white h2,
+.bg-gradient.text-white h3,
+.bg-gradient.text-white h4,
+.bg-gradient.text-white h5,
+.bg-gradient.text-white h6,
+.bg-gradient.text-white p,
+.bg-gradient.text-white span,
+.bg-gradient.text-white i,
+.bg-gradient.text-white small,
+.bg-gradient.text-white div,
+.bg-gradient .text-white h1,
+.bg-gradient .text-white h2,
+.bg-gradient .text-white h3,
+.bg-gradient .text-white h4,
+.bg-gradient .text-white h5,
+.bg-gradient .text-white h6,
+.bg-gradient .text-white p,
+.bg-gradient .text-white span,
+.bg-gradient .text-white i,
+.bg-gradient .text-white small,
+.bg-gradient .text-white div {
+    color: #ffffff !important;
+}
+
+/* Override for dark mode */
+[data-bs-theme="dark"] .bg-gradient.text-white h1,
+[data-bs-theme="dark"] .bg-gradient.text-white h2,
+[data-bs-theme="dark"] .bg-gradient.text-white h3,
+[data-bs-theme="dark"] .bg-gradient.text-white h4,
+[data-bs-theme="dark"] .bg-gradient.text-white h5,
+[data-bs-theme="dark"] .bg-gradient.text-white h6,
+[data-bs-theme="dark"] .bg-gradient.text-white p,
+[data-bs-theme="dark"] .bg-gradient.text-white span,
+[data-bs-theme="dark"] .bg-gradient.text-white i,
+[data-bs-theme="dark"] .bg-gradient.text-white small,
+[data-bs-theme="dark"] .bg-gradient.text-white div,
+[data-bs-theme="dark"] .bg-gradient .text-white h1,
+[data-bs-theme="dark"] .bg-gradient .text-white h2,
+[data-bs-theme="dark"] .bg-gradient .text-white h3,
+[data-bs-theme="dark"] .bg-gradient .text-white h4,
+[data-bs-theme="dark"] .bg-gradient .text-white h5,
+[data-bs-theme="dark"] .bg-gradient .text-white h6,
+[data-bs-theme="dark"] .bg-gradient .text-white p,
+[data-bs-theme="dark"] .bg-gradient .text-white span,
+[data-bs-theme="dark"] .bg-gradient .text-white i,
+[data-bs-theme="dark"] .bg-gradient .text-white small,
+[data-bs-theme="dark"] .bg-gradient .text-white div {
+    color: #ffffff !important;
+}
+
+/* Category Cards */
+.category-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+.category-icon {
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-icon {
+    transform: scale(1.1);
+}
+
+/* Product Cards */
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.product-image {
+    height: 200px;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.3s ease;
+}
+
+/* Product image untuk jeruk - tidak crop */
+.product-image-jeruk {
+    object-fit: contain;
+    object-position: center;
+    background-color: #f8f9fa;
+    padding: 10px;
+}
+
+[data-bs-theme="dark"] .product-image-jeruk {
+    background-color: #2d3748;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.05);
+}
+
+.product-price {
+    font-weight: 600;
+    color: var(--success-color);
+}
+
+/* Cart Items */
+.cart-item {
+    border-bottom: 1px solid #dee2e6;
+    padding: 1rem 0;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.quantity-input {
+    width: 60px;
+    text-align: center;
+}
+
+/* Buttons */
+.btn-success {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-success:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+/* Navbar */
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.navbar-dark .navbar-nav .nav-link.active {
+    color: #fff !important;
+    font-weight: 600;
+}
+
+/* Dark Mode Overrides */
+[data-bs-theme="dark"] .hero-section {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+}
+
+[data-bs-theme="dark"] .bg-light {
+    background-color: #2d3748 !important;
+}
+
+[data-bs-theme="dark"] .bg-white {
+    background-color: #1a202c !important;
+}
+
+[data-bs-theme="dark"] .card {
+    background-color: #1a202c;
+    border-color: #4a5568;
+}
+
+[data-bs-theme="dark"] .card-header {
+    background-color: #1a202c !important;
+    border-bottom-color: #4a5568 !important;
+    color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .card-header h1,
+[data-bs-theme="dark"] .card-header h2,
+[data-bs-theme="dark"] .card-header h3,
+[data-bs-theme="dark"] .card-header h4,
+[data-bs-theme="dark"] .card-header h5,
+[data-bs-theme="dark"] .card-header h6,
+[data-bs-theme="dark"] .card-header .h1,
+[data-bs-theme="dark"] .card-header .h2,
+[data-bs-theme="dark"] .card-header .h3,
+[data-bs-theme="dark"] .card-header .h4,
+[data-bs-theme="dark"] .card-header .h5,
+[data-bs-theme="dark"] .card-header .h6 {
+    color: #f8f9fa !important;
+}
+
+[data-bs-theme="dark"] .card-header span:not(.badge):not(.text-success):not(.text-primary):not(.text-danger):not(.text-warning):not(.text-info) {
+    color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .card-body {
+    color: #e9ecef;
+}
+
+[data-bs-theme="dark"] .card-body span:not(.badge):not(.text-success):not(.text-primary):not(.text-danger):not(.text-warning):not(.text-info):not(.text-white) {
+    color: #e9ecef;
+}
+
+[data-bs-theme="dark"] .card-body label {
+    color: #e9ecef;
+}
+
+[data-bs-theme="dark"] .card-body small:not(.text-muted) {
+    color: #adb5bd;
+}
+
+[data-bs-theme="dark"] .text-muted {
+    color: #adb5bd !important;
+}
+
+[data-bs-theme="dark"] .navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+[data-bs-theme="dark"] .navbar-dark .navbar-nav .nav-link:hover,
+[data-bs-theme="dark"] .navbar-dark .navbar-nav .nav-link:focus,
+[data-bs-theme="dark"] .navbar-dark .navbar-nav .nav-link.active {
+    color: rgba(255, 255, 255, 1);
+}
+
+/* Dark mode table borders and text */
+[data-bs-theme="dark"] table,
+[data-bs-theme="dark"] .table {
+    color: #e9ecef;
+}
+
+[data-bs-theme="dark"] .table td,
+[data-bs-theme="dark"] .table th {
+    border-color: #4a5568;
+}
+
+[data-bs-theme="dark"] .table-hover tbody tr:hover {
+    background-color: #2d3748;
+    color: #f8f9fa;
+}
+
+/* Dark mode form controls */
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select {
+    background-color: #2d3748;
+    border-color: #4a5568;
+    color: #e9ecef;
+}
+
+[data-bs-theme="dark"] .form-control:focus,
+[data-bs-theme="dark"] .form-select:focus {
+    background-color: #2d3748;
+    border-color: var(--primary-color);
+    color: #f8f9fa;
+    box-shadow: 0 0 0 0.2rem rgba(34, 197, 94, 0.25);
+}
+
+[data-bs-theme="dark"] .form-control::placeholder {
+    color: #adb5bd;
+}
+
+/* Dark mode list items */
+[data-bs-theme="dark"] .list-unstyled li {
+    color: #e9ecef;
+}
+
+/* Dark mode breadcrumb */
+[data-bs-theme="dark"] .breadcrumb-item + .breadcrumb-item::before {
+    color: #adb5bd;
+}
+
+[data-bs-theme="dark"] .breadcrumb-item a {
+    color: #adb5bd;
+}
+
+[data-bs-theme="dark"] .breadcrumb-item.active {
+    color: #f8f9fa;
+}
+
+/* Dark mode cart items */
+[data-bs-theme="dark"] .cart-item {
+    border-bottom-color: #4a5568;
+}
+
+/* Dark mode tabs */
+[data-bs-theme="dark"] .nav-tabs .nav-link {
+    color: #adb5bd;
+    border-color: #4a5568;
+}
+
+[data-bs-theme="dark"] .nav-tabs .nav-link.active {
+    color: var(--primary-color);
+    background-color: #1a202c;
+    border-color: #4a5568 #4a5568 #1a202c;
+}
+
+[data-bs-theme="dark"] .nav-tabs .nav-link:hover {
+    color: #f8f9fa;
+    border-color: #4a5568;
+}
+
+/* Dark mode modal */
+[data-bs-theme="dark"] .modal-content {
+    background-color: #1a202c;
+    color: #e9ecef;
+}
+
+[data-bs-theme="dark"] .modal-header {
+    border-bottom-color: #4a5568;
+}
+
+[data-bs-theme="dark"] .modal-footer {
+    border-top-color: #4a5568;
+}
+
+/* Dark mode pagination */
+[data-bs-theme="dark"] .page-link {
+    background-color: #2d3748;
+    border-color: #4a5568;
+    color: var(--primary-color);
+}
+
+[data-bs-theme="dark"] .page-link:hover {
+    background-color: #4a5568;
+    border-color: #4a5568;
+    color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .page-item.active .page-link {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #000;
+}
+
+/* Theme Toggle Button */
+#themeToggle {
+    transition: transform 0.3s ease;
+}
+
+#themeToggle:hover {
+    transform: rotate(180deg);
+}
+
+/* Loading Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 3rem 0;
+    }
+    
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    
+    .product-image {
+        height: 150px;
+    }
+    
+    .cart-item-image {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Badge Customization */
+.badge {
+    font-size: 0.75em;
+}
+
+/* Toast Notifications */
+.toast {
+    border-radius: 8px;
+}
+
+/* Form Controls */
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(34, 197, 94, 0.25);
+}
+
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(34, 197, 94, 0.25);
+}
+
+/* Pagination */
+.page-link {
+    color: var(--primary-color);
+}
+
+.page-link:hover {
+    color: var(--secondary-color);
+    background-color: #f8f9fa;
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    background-color: transparent;
+    padding: 0;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    content: ">";
+    color: #6c757d;
+}
+
+/* Tabs */
+.nav-tabs .nav-link {
+    color: #6c757d;
+    border: 1px solid #dee2e6;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--primary-color);
+    border-color: #dee2e6 #dee2e6 #fff;
+}
+
+.nav-tabs .nav-link:hover {
+    color: var(--primary-color);
+    border-color: #e9ecef #e9ecef #dee2e6;
+}
+
+/* Modal */
+.modal-content {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    border-bottom: 1px solid #dee2e6;
+    border-radius: 12px 12px 0 0;
+}
+
+.modal-footer {
+    border-top: 1px solid #dee2e6;
+    border-radius: 0 0 12px 12px;
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+}
+
+/* Utility Classes */
+.text-success-custom {
+    color: var(--primary-color) !important;
+}
+
+.bg-success-custom {
+    background-color: var(--primary-color) !important;
+}
+
+.border-success-custom {
+    border-color: var(--primary-color) !important;
+}
+
+/* Product Detail Page */
+.product-detail-image {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.product-detail-image img {
+    transition: transform 0.3s ease;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+}
+
+.product-detail-image:hover img {
+    transform: scale(1.02);
+}
+
+/* Product main image - tidak crop */
+#productImage {
+    width: 100%;
+    height: auto;
+    max-height: 600px;
+    object-fit: contain;
+    object-position: center;
+    background-color: #f8f9fa;
+    padding: 20px;
+}
+
+[data-bs-theme="dark"] #productImage {
+    background-color: #2d3748;
+}
+
+/* Asset gallery thumbnails */
+#productAssetsGallery img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+#productAssetsGallery img:hover {
+    transform: scale(1.1);
+    z-index: 10;
+    position: relative;
+}
+
+/* Asset gallery untuk jeruk */
+.asset-jeruk {
+    object-fit: contain !important;
+    background-color: #f8f9fa;
+    padding: 5px;
+}
+
+[data-bs-theme="dark"] .asset-jeruk {
+    background-color: #2d3748;
+}
+
+/* Quantity Selector */
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.quantity-selector button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Related Products */
+.related-product {
+    transition: transform 0.3s ease;
+}
+
+.related-product:hover {
+    transform: translateY(-3px);
+}
+
+/* Recommended Products */
+.recommended-product {
+    text-align: center;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.recommended-product:hover {
+    background-color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .recommended-product:hover {
+    background-color: #2d3748;
+}
+
+/* Shopping Cart Badge */
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: center;
+    background-color: #dc3545;
+    color: white;
+    border-radius: 10px;
+    border: 2px solid #fff;
+}
+
+/* Dark Mode Cart Badge */
+[data-bs-theme="dark"] .cart-badge {
+    border-color: #1a202c;
+}
+
+/* Dark mode input group */
+[data-bs-theme="dark"] .input-group-text {
+    background-color: #2d3748;
+    border-color: #4a5568;
+    color: #e9ecef;
+}
+
+/* Dark mode dropdown */
+[data-bs-theme="dark"] .dropdown-menu {
+    background-color: #1a202c;
+    border-color: #4a5568;
+}
+
+[data-bs-theme="dark"] .dropdown-item {
+    color: #e9ecef;
+}
+
+[data-bs-theme="dark"] .dropdown-item:hover,
+[data-bs-theme="dark"] .dropdown-item:focus {
+    background-color: #2d3748;
+    color: #f8f9fa;
+}
+
+/* Dark mode badge */
+[data-bs-theme="dark"] .badge.bg-secondary {
+    background-color: #6c757d !important;
+}
+
+/* Dark mode hr */
+[data-bs-theme="dark"] hr {
+    border-color: #4a5568;
+    opacity: 1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+[data-bs-theme="dark"] ::-webkit-scrollbar-track {
+    background: #2d3748;
+}
+
+[data-bs-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: var(--secondary-color);
+}
